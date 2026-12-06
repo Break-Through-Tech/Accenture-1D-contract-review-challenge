@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "artifact": "gate3-independent-metric-check",
+  "source_commit": "799cf116cba44c6c87444d3b70f9191720d6fdc5",
+  "file_count": 8,
+  "files": [
+    {
+      "path": "files/notebooks/gate3_independent_metric_check.ipynb",
+      "size_bytes": 22326,
+      "sha256": "9baf7189f2458bb1482b88d7451cce98a738e5bec5999870b069ca4472aeb98b"
+    },
+    {
+      "path": "files/reports/gate3_evaluation/validation_category_results.csv",
+      "size_bytes": 2866,
+      "sha256": "8634be2e01c78ed2b8536164a21fed8cd220d4992c410c9a8f6b6e4d70330acb"
+    },
+    {
+      "path": "files/reports/gate3_evaluation/validation_rows.csv",
+      "size_bytes": 14327593,
+      "sha256": "a34298781d3d0010da4b1b11ef5f67ce42b7970f360648659de2ccbc8ab73822"
+    },
+    {
+      "path": "files/reports/gate3_evaluation/validation_summary.csv",
+      "size_bytes": 269,
+      "sha256": "461abf1ad551525f4037f8a0d30a982acf2c8f8e6c7550abcc92f14499e61337"
+    },
+    {
+      "path": "files/requirements.txt",
+      "size_bytes": 2272,
+      "sha256": "337036373040a6e325df668bf7c8c53783ae86505de0c061372a7dadb9ae4be7"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2742,
+      "sha256": "211d2601064c595cf7ddd21e9d7032ce2f76e1a661c5f76a074ec8f40f986004"
+    },
+    {
+      "path": "source.git.bundle",
+      "size_bytes": 84248008,
+      "sha256": "439a2dc9c5de0207893ef21df5e067e620f69f7b7de3d67db43ad268900b351f"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 809,
+      "sha256": "99ebc8df02aaace68ab3dd18e9ebb3bc8f87d48daef8fc840c098b0bfd99aebe"
+    }
+  ]
+}
