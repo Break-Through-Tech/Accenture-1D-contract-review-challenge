@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "artifact": "gate3-tfidf-baseline",
+  "source_commit": "799cf116cba44c6c87444d3b70f9191720d6fdc5",
+  "file_count": 19,
+  "files": [
+    {
+      "path": "files/data/gate3/train_chunk_labels_768_512.csv",
+      "size_bytes": 19651433,
+      "sha256": "ca51921b7bb05b5b9a943dc1ae5451c5dc5214a20d31e2852d57314b7a9dc593"
+    },
+    {
+      "path": "files/data/gate3/train_chunks_768_512.csv",
+      "size_bytes": 52815587,
+      "sha256": "2f0e9d83f6571b600346c6d0ac6e33377fdb14d99cf9d33fd53f27081270962f"
+    },
+    {
+      "path": "files/data/gate3/validation_chunk_labels_768_512.csv",
+      "size_bytes": 5121005,
+      "sha256": "f74ba8a652f9e278de1ff69da0083d62be71db715b3809c75c7489365e238bd5"
+    },
+    {
+      "path": "files/data/gate3/validation_chunks_768_512.csv",
+      "size_bytes": 13455528,
+      "sha256": "c80623ba09dcd7785f3049e0de2eddba59a9030127fd548d1429614cb5ea50a2"
+    },
+    {
+      "path": "files/data/splits/split_manifest.csv",
+      "size_bytes": 58692,
+      "sha256": "c4418cc50d2c5b501fdbdeb9b55f4fe87edd3fd60c7ab5c31c20ae33ede7b010"
+    },
+    {
+      "path": "files/data/splits/split_verification.json",
+      "size_bytes": 455,
+      "sha256": "be495f419cdd380bf34a5eaa4444a8c00505648a9162b13e2c4dd214a4b02e3d"
+    },
+    {
+      "path": "files/notebooks/text_normalization.py",
+      "size_bytes": 1060,
+      "sha256": "90db5401b3357581a72f622ebdfbdd6de5f174f673f01fd634e67655fa34503e"
+    },
+    {
+      "path": "files/notebooks/tf_idf_baseline.ipynb",
+      "size_bytes": 37288,
+      "sha256": "3418924df6fdb586f0761857c043cfde67c12c8b5e670c2bd373a3bcb0675112"
+    },
+    {
+      "path": "files/reports/tf_idf_baseline/category_results.csv",
+      "size_bytes": 9291,
+      "sha256": "c7804c50adde4b25490ebbf29528e5234fe60fe6cea32d54c958c56450be1120"
+    },
+    {
+      "path": "files/reports/tf_idf_baseline/config_summary.csv",
+      "size_bytes": 702,
+      "sha256": "29c263b67efa20542909505a4c3d71bf5d5fc56487b4442dbf53e53a1877a42d"
+    },
+    {
+      "path": "files/reports/tf_idf_baseline/failures.csv",
+      "size_bytes": 32,
+      "sha256": "42d281f3d5feb2dbba88485b11e3fc40a4b61d35080b954481fc10d5f3c24226"
+    },
+    {
+      "path": "files/reports/tf_idf_baseline/selected_model.json",
+      "size_bytes": 2588,
+      "sha256": "570a562ed29a33d8f63a9beafb8948edb43f72981d1414efb9be4b884a8d182d"
+    },
+    {
+      "path": "files/reports/tf_idf_baseline/selected_model.npz",
+      "size_bytes": 20481459,
+      "sha256": "ff57c592685a7fe3db252cb1432cbdfa5b5c04f68edf505d4a45f18925ad283a"
+    },
+    {
+      "path": "files/reports/tf_idf_baseline/threshold_searches.csv",
+      "size_bytes": 18293092,
+      "sha256": "d8ce16b5cf51b7263135fa2a503c5a1321ce0cd527a824d21f03688ad32efb70"
+    },
+    {
+      "path": "files/reports/tf_idf_baseline/validation_margins.csv",
+      "size_bytes": 22193604,
+      "sha256": "19e690298a1a1ba25eb4671f70797c23ece280e7db3a751ca0a873be9227f0b3"
+    },
+    {
+      "path": "files/requirements.txt",
+      "size_bytes": 2272,
+      "sha256": "337036373040a6e325df668bf7c8c53783ae86505de0c061372a7dadb9ae4be7"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2920,
+      "sha256": "5121e01af2edc724d38560d83f062599405d4b6bf386c0a4241d9550a7276fa2"
+    },
+    {
+      "path": "source.git.bundle",
+      "size_bytes": 84248008,
+      "sha256": "439a2dc9c5de0207893ef21df5e067e620f69f7b7de3d67db43ad268900b351f"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 800,
+      "sha256": "b52ebc493e6df9749dc875616e0515c1d73935747958032dfc88dc86a00eb0f4"
+    }
+  ]
+}

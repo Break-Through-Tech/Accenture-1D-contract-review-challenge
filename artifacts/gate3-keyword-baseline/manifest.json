@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "artifact": "gate3-keyword-baseline",
+  "source_commit": "799cf116cba44c6c87444d3b70f9191720d6fdc5",
+  "file_count": 38,
+  "files": [
+    {
+      "path": "files/configs/keyword_freeze_v1.md",
+      "size_bytes": 895,
+      "sha256": "f80e0b31a7872afb22f61f6c8e64cf97ebd509ac52dbef714665e6d86cd73411"
+    },
+    {
+      "path": "files/configs/keyword_rules_v1.json",
+      "size_bytes": 96876,
+      "sha256": "07602f349bee5d1de0349b5daf9aabe5f3fb862e55dbb764767d2a56375ba7e3"
+    },
+    {
+      "path": "files/configs/keyword_thresholds_v1.json",
+      "size_bytes": 699,
+      "sha256": "7765b0739d7699ed10021028ab2518ba083f97f560cffc67a29ad6bbd3b1fe15"
+    },
+    {
+      "path": "files/data/gate3/train_chunk_labels_768_512.csv",
+      "size_bytes": 19651433,
+      "sha256": "ca51921b7bb05b5b9a943dc1ae5451c5dc5214a20d31e2852d57314b7a9dc593"
+    },
+    {
+      "path": "files/data/gate3/train_chunks_768_512.csv",
+      "size_bytes": 52815587,
+      "sha256": "2f0e9d83f6571b600346c6d0ac6e33377fdb14d99cf9d33fd53f27081270962f"
+    },
+    {
+      "path": "files/data/gate3/validation_chunk_labels_768_512.csv",
+      "size_bytes": 5121005,
+      "sha256": "f74ba8a652f9e278de1ff69da0083d62be71db715b3809c75c7489365e238bd5"
+    },
+    {
+      "path": "files/data/gate3/validation_chunks_768_512.csv",
+      "size_bytes": 13455528,
+      "sha256": "c80623ba09dcd7785f3049e0de2eddba59a9030127fd548d1429614cb5ea50a2"
+    },
+    {
+      "path": "files/data/splits/split_manifest.csv",
+      "size_bytes": 58692,
+      "sha256": "c4418cc50d2c5b501fdbdeb9b55f4fe87edd3fd60c7ab5c31c20ae33ede7b010"
+    },
+    {
+      "path": "files/data/splits/split_verification.json",
+      "size_bytes": 455,
+      "sha256": "be495f419cdd380bf34a5eaa4444a8c00505648a9162b13e2c4dd214a4b02e3d"
+    },
+    {
+      "path": "files/notebooks/keyword_baseline.ipynb",
+      "size_bytes": 28949,
+      "sha256": "94913d969001290194aca1b7d690c592a57e4ed48c9bdb352a0454e61454692d"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/anti_assignment.md",
+      "size_bytes": 21975,
+      "sha256": "2db674772b1a2e70caa24f0ce24db7a50163cdbb729e2c2e11808886e94d87b5"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/cap_on_liability.md",
+      "size_bytes": 14211,
+      "sha256": "ce81d26fadbbb4a52d3d58a26f653a86dc5837f2d9e9003ef5a8bdcd42be3aee"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/change_of_control.md",
+      "size_bytes": 30443,
+      "sha256": "931ff1842f1ddab786dbc4125250c8800fc06672a267376bfbc8a19f238d9b5e"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/exclusivity.md",
+      "size_bytes": 15720,
+      "sha256": "a28dba7383c8bc02b4ce8935e500e1975c3875d497d398c2557473b0e58ad535"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/expiration_date.md",
+      "size_bytes": 18314,
+      "sha256": "8cb0ad9936d776682289521b062c0ff9b2d7b3a47ab5ee225d4f9e4c4ba56225"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/license_grant.md",
+      "size_bytes": 26392,
+      "sha256": "efdd8ead0ed2002e3f2b80d59b608fcaea1812588a5a6ad3a2d3773a60ab2fa9"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/non_compete.md",
+      "size_bytes": 27158,
+      "sha256": "32a7947a41736c8ae666bd3a61c0cec9da01a10c1b2d3a89c6bc56af81d89d2c"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/non_transferable_license.md",
+      "size_bytes": 19791,
+      "sha256": "c7089b836da88af5edf4f9daba5f6c9f5f10216eea93efb3031b314e817c15b9"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/renewal_term.md",
+      "size_bytes": 15063,
+      "sha256": "f0033c910fce092784d3c8df0a61766c260b295f832d95783db9c7bd1cada4e7"
+    },
+    {
+      "path": "files/reports/keyword_baseline/decision_tables/uncapped_liability.md",
+      "size_bytes": 29123,
+      "sha256": "dc515b8d9c27f888a42be9b5b1219ce1e37275ae4d1d1988ce0b96184debb76b"
+    },
+    {
+      "path": "files/reports/keyword_baseline/train_sanity_metrics.csv",
+      "size_bytes": 749,
+      "sha256": "02a159cce3a7fe45e6d535ef6955512e82a9e9c6a5850e5095cc53ed966db0e6"
+    },
+    {
+      "path": "files/reports/keyword_baseline/validation_match_evidence.csv",
+      "size_bytes": 1833587,
+      "sha256": "db61fe846ad01c8558d0537b9f4d30c4224ba06c7ccd819a488b394bfe9ba096"
+    },
+    {
+      "path": "files/reports/keyword_baseline/validation_metrics.csv",
+      "size_bytes": 847,
+      "sha256": "7550587705ae07653f7b1ffe8cb83f9df4abe65cb62e3c6dbcbf295802d42b97"
+    },
+    {
+      "path": "files/reports/keyword_baseline/validation_predictions.csv",
+      "size_bytes": 5116625,
+      "sha256": "69d6900e1aac5f2122826b7bffcab12e8706e68f27c56a5e3c5b5d6c08428fff"
+    },
+    {
+      "path": "files/reports/keyword_baseline/validation_threshold_search.csv",
+      "size_bytes": 5945,
+      "sha256": "6e60578bc2b14f73fe4a445d011a9190453e1ea402572a3a3bb312e2fbb321d9"
+    },
+    {
+      "path": "files/reports/keyword_baseline/weak_behavior.md",
+      "size_bytes": 15499,
+      "sha256": "f13bcb738e77ea07f534bd5d4df6233ea9e9a662139a96fc6955be2c395ff90d"
+    },
+    {
+      "path": "files/requirements.txt",
+      "size_bytes": 2272,
+      "sha256": "337036373040a6e325df668bf7c8c53783ae86505de0c061372a7dadb9ae4be7"
+    },
+    {
+      "path": "files/src/keyword_baseline/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "files/src/keyword_baseline/data.py",
+      "size_bytes": 1987,
+      "sha256": "d7e2291a0fbd02dea76203a4d76f17a4f658d53568b88b528ff60b9f2ada0508"
+    },
+    {
+      "path": "files/src/keyword_baseline/evaluate.py",
+      "size_bytes": 4463,
+      "sha256": "a52a0202442a648ec82586decb056827403b4779fd330c26df3bdcbdcc325b6a"
+    },
+    {
+      "path": "files/src/keyword_baseline/explore.py",
+      "size_bytes": 1149,
+      "sha256": "04172883b35eadc5d4d58ad658bbf0e455df3a5c8eb03f16aa63f4b12e9188c6"
+    },
+    {
+      "path": "files/src/keyword_baseline/normalize.py",
+      "size_bytes": 2202,
+      "sha256": "92dbbdda90b129686c58c0e1074efaac738c3035122684550b04228d4213a7c1"
+    },
+    {
+      "path": "files/src/keyword_baseline/score_chunks.py",
+      "size_bytes": 2480,
+      "sha256": "e727b9582f46e7c1abd66369307e23610307ee2d75ff5c6c178a4018f2bbcc3e"
+    },
+    {
+      "path": "files/src/keyword_baseline/scorer.py",
+      "size_bytes": 2748,
+      "sha256": "bdb82a935884802316014e891450ea8f5a635d47b9d38c706d80b3faa2733e69"
+    },
+    {
+      "path": "files/src/keyword_baseline/train_sanity.py",
+      "size_bytes": 1902,
+      "sha256": "74274ed99f692953a0cad5a4657dd45f6a07ff4e85f7523caa878b79fdab1ffb"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3064,
+      "sha256": "309af79f2136f1b6d9c0550c00fdf0e2db484abcd5946725cd2d9831b9ef61d7"
+    },
+    {
+      "path": "source.git.bundle",
+      "size_bytes": 84248008,
+      "sha256": "439a2dc9c5de0207893ef21df5e067e620f69f7b7de3d67db43ad268900b351f"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 802,
+      "sha256": "c4f718dbd880f7c9a519c41ecab8a2470b113f78fd74a20b73c0d23a7dab4c29"
+    }
+  ]
+}

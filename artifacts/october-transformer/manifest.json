@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "artifact": "october-transformer",
+  "source_commit": "799cf116cba44c6c87444d3b70f9191720d6fdc5",
+  "file_count": 18,
+  "files": [
+    {
+      "path": "files/configs/Accenture_October_Transformer/selected_transformer_candidate_a/category_order.json",
+      "size_bytes": 214,
+      "sha256": "38e598b7053d693d87a7ce6988c7e61d7109cd44a4b1d044967b3a7d36180480"
+    },
+    {
+      "path": "files/configs/Accenture_October_Transformer/selected_transformer_candidate_a/config.json",
+      "size_bytes": 2550,
+      "sha256": "8e9c74478ae1457d41054cecf76e139da790e1d7073085f2d4bfa018eb70c730"
+    },
+    {
+      "path": "files/configs/Accenture_October_Transformer/selected_transformer_candidate_a/file_hashes.json",
+      "size_bytes": 630,
+      "sha256": "3424a3cdf3072e7b6ca2e7a772d3ebb8e48106822de4e0fddabd0b1db86f9398"
+    },
+    {
+      "path": "files/configs/Accenture_October_Transformer/selected_transformer_candidate_a/metadata.json",
+      "size_bytes": 923,
+      "sha256": "b54e632c6f30ae719077ad7f6ee790095878a5729203b2b8a72dc870cc82dd57"
+    },
+    {
+      "path": "files/configs/Accenture_October_Transformer/selected_transformer_candidate_a/thresholds.json",
+      "size_bytes": 418,
+      "sha256": "e1c789b2ae4eaed09475cbf9491920c373e50ddee78180d82fbc9a356738c2b5"
+    },
+    {
+      "path": "files/configs/Accenture_October_Transformer/selected_transformer_candidate_a/tokenizer.json",
+      "size_bytes": 3583327,
+      "sha256": "0fc88ec706f80b2eb15174d04fa7377948ca3f07065985deec1e28d3fb1cda9d"
+    },
+    {
+      "path": "files/configs/Accenture_October_Transformer/selected_transformer_candidate_a/tokenizer_config.json",
+      "size_bytes": 380,
+      "sha256": "fb54f027372062b2ca52282efb04d178a8b57167a00cd8f4e816515823a2c016"
+    },
+    {
+      "path": "files/data/gate3/train_chunk_labels_768_512.csv",
+      "size_bytes": 19651433,
+      "sha256": "ca51921b7bb05b5b9a943dc1ae5451c5dc5214a20d31e2852d57314b7a9dc593"
+    },
+    {
+      "path": "files/data/gate3/train_chunks_768_512.csv",
+      "size_bytes": 52815587,
+      "sha256": "2f0e9d83f6571b600346c6d0ac6e33377fdb14d99cf9d33fd53f27081270962f"
+    },
+    {
+      "path": "files/data/gate3/validation_chunk_labels_768_512.csv",
+      "size_bytes": 5121005,
+      "sha256": "f74ba8a652f9e278de1ff69da0083d62be71db715b3809c75c7489365e238bd5"
+    },
+    {
+      "path": "files/data/gate3/validation_chunks_768_512.csv",
+      "size_bytes": 13455528,
+      "sha256": "c80623ba09dcd7785f3049e0de2eddba59a9030127fd548d1429614cb5ea50a2"
+    },
+    {
+      "path": "files/data/splits/split_manifest.csv",
+      "size_bytes": 58692,
+      "sha256": "c4418cc50d2c5b501fdbdeb9b55f4fe87edd3fd60c7ab5c31c20ae33ede7b010"
+    },
+    {
+      "path": "files/data/splits/split_verification.json",
+      "size_bytes": 455,
+      "sha256": "be495f419cdd380bf34a5eaa4444a8c00505648a9162b13e2c4dd214a4b02e3d"
+    },
+    {
+      "path": "files/notebooks/october_transformer_colab.ipynb",
+      "size_bytes": 848196,
+      "sha256": "c641852da3566130f9f84774f58052d3f84d6a67faa455ddeb705fbcfda608e9"
+    },
+    {
+      "path": "files/requirements.txt",
+      "size_bytes": 2272,
+      "sha256": "337036373040a6e325df668bf7c8c53783ae86505de0c061372a7dadb9ae4be7"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3382,
+      "sha256": "90001d9ac0f67c65b91a553989f3b66d3ef2ce4c44466eb1be539c0be868b301"
+    },
+    {
+      "path": "source.git.bundle",
+      "size_bytes": 84248008,
+      "sha256": "439a2dc9c5de0207893ef21df5e067e620f69f7b7de3d67db43ad268900b351f"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 1001,
+      "sha256": "e4d4ddd175b9e6f7697d1568fc576c6a00ab1e4e3cb19b97590c2428fc4e008e"
+    }
+  ]
+}
