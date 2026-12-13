@@ -57,6 +57,7 @@ Run the notebooks in [notebooks/](notebooks/) from top to bottom. They check the
 | 6. TF-IDF baseline       | [tf_idf_baseline.ipynb](notebooks/tf_idf_baseline.ipynb)                                                                                           | [reports/tf_idf_baseline/](reports/tf_idf_baseline/)                             |
 | 7. Validation evaluation | [gate3_evaluation.ipynb](notebooks/gate3_evaluation.ipynb), [gate3_independent_metric_check.ipynb](notebooks/gate3_independent_metric_check.ipynb) | [reports/gate3_evaluation/](reports/gate3_evaluation/)                           |
 | 8. Transformer           | [october_transformer_colab.ipynb](notebooks/october_transformer_colab.ipynb)                                                                       | [configs/Accenture_October_Transformer/](configs/Accenture_October_Transformer/) |
+| 9. Classify contracts    | [src/transformer_pipeline/classify.py](src/transformer_pipeline/classify.py) (see below)                                                           | chunk scores + contract summary CSV                                              |
 
 You can also run the keyword scripts from the repo root, for example:
 
@@ -66,6 +67,56 @@ python -m src.keyword_baseline.evaluate
 ```
 
 Rules for contributors (the frozen split, no use of the official test set, no hand-editing of generated files) are in [AGENTS.md](AGENTS.md).
+
+### Classifying a contract with the transformer
+
+[src/transformer_pipeline/classify.py](src/transformer_pipeline/classify.py) runs the frozen ModernBERT candidate A on new text. It splits a contract into the frozen 768/512 chunks, scores each chunk for all 10 categories, and summarizes the results for each contract.
+
+**1. Get the weights.** The weights file (`model.safetensors`, about 600 MB) is not in Git. Download it from the team Google Drive (`MyDrive/Accenture_October_Transformer/`) and place it at:
+
+```
+configs/Accenture_October_Transformer/selected_transformer_candidate_a/model.safetensors
+```
+
+The script checks every file in the package against [file_hashes.json](configs/Accenture_October_Transformer/selected_transformer_candidate_a/file_hashes.json) before loading it.
+
+**2. Check the setup:**
+
+```bash
+python -m src.transformer_pipeline.classify --self-check
+```
+
+This confirms that the chunker reproduces the committed validation chunks, and that the model reproduces the committed Colab scores for 20 validation chunks.
+
+**3. Classify a contract.** Run the script on a plain-text contract (UTF-8 `.txt`) or on a Gate 3 chunk CSV:
+
+```bash
+python -m src.transformer_pipeline.classify --text-file src/transformer_pipeline/samples/full_contract.txt --out scores.csv
+python -m src.transformer_pipeline.classify --chunks data/gate3/validation_chunks_768_512.csv --out reports/transformer/validation_scores.csv
+```
+
+It writes two files and prints each contract's predicted categories:
+
+| Output                        | Contents                                                                                                                                                                |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scores.csv`                  | One row per chunk × category: `chunk_id, char_start, char_end, category, score, threshold, margin, predicted`                                                            |
+| `scores_contract_summary.csv` | One row per contract × category: the score of the highest-scoring chunk, and that chunk's `chunk_id` and character range, which show where to look in the contract |
+
+```
+full_contract
+  Cap On Liability: 1.000 (threshold 0.516, best chunk 0002, chars 3315-8216)
+  Anti-Assignment: 0.999 (threshold 0.406, best chunk 0008, chars 13050-17234)
+  ...
+```
+
+How to read the output:
+
+- `score` is the model's sigmoid output. It is not a calibrated probability.
+- A category is predicted when its score reaches that category's own threshold, chosen on validation. The thresholds range from 0.03 to 0.80, so compare `margin` (score minus threshold) across categories, not raw scores.
+- The contract summary applies the chunk thresholds to the highest chunk score. This decision has not been validated at the contract level.
+- Scoring takes about 1 second per chunk on CPU, which is about 10 seconds for a short contract.
+
+[src/transformer_pipeline/samples/](src/transformer_pipeline/samples/) has validation-split examples to try, with one category, two categories, no core category, and a full contract. Its [README](src/transformer_pipeline/samples/README.md) lists the annotated categories you should expect for each. Do not run the script on official-test contracts: the test authorization covers only the two baselines.
 
 ---
 
