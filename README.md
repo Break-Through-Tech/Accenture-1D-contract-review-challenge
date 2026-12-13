@@ -1,17 +1,17 @@
 # Contract Review Challenge: Clause Detection and Risk Triage on CUAD
 
-Break Through Tech AI Studio × Accenture. We built a pipeline that reads commercial contracts, classifies excerpts into one of ten legal clause categories, and assigns a Low / Medium / High risk score for each contract.
+Break Through Tech AI Studio × Accenture. We built a pipeline that splits commercial contracts into chunks and detects which of ten legal clause categories each chunk contains (multi-label), as the first step toward Low / Medium / High risk triage for each contract.
 
 ---
 
 ### 👥 **Team Members**
 
-| Name              | Contribution                                                                                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Adriana Soldat    | EDA, data validation, finalizing 10 core categories, chunking methods, independent metric check, official-test authorization, testing and implementing transformer models |
-| Annabel Wang      | EDA, initial review bundles, finding representative spans, text normalization, TF-IDF baseline, keyword and TF-IDF validation evaluation                                  |
-| Mary-kate Laibhen | Training data validation, creating train-validation split, normalizing baseline and transformer evaluation models, anomaly analysis                                       |
-| Mahir Rana        | Keyword baseline: rules, scorer, decision tables, freeze, evaluation, weak-behavior write-up                                                                              |
+| Name              | GitHub                                                 | Contribution                                                                                                                                                              |
+| ----------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Adriana Soldat    | [@adrianasoldat](https://github.com/adrianasoldat)     | EDA, data validation, finalizing 10 core categories, chunking methods, independent metric check, official-test authorization, testing and implementing transformer models |
+| Annabel Wang      | [@wang-annabel](https://github.com/wang-annabel)       | EDA, initial review bundles, finding representative spans, text normalization, TF-IDF baseline, keyword and TF-IDF validation evaluation, end-to-end pipeline             |
+| Mary-kate Laibhen | [@mlaibhen2024-ui](https://github.com/mlaibhen2024-ui) | Training data validation, creating train-validation split, normalizing baseline and transformer evaluation models, anomaly analysis                                       |
+| Mahir Rana        | [@mahir-rana](https://github.com/mahir-rana)           | Keyword baseline: rules, scorer, decision tables, freeze, evaluation, weak-behavior write-up                                                                              |
 
 ---
 
@@ -103,7 +103,22 @@ The full scope is in [Challenge-Project-Overview.md](Challenge-Project-Overview.
 
 **Text normalization:** the keyword and TF-IDF models share one function, [text_normalization.py](notebooks/text_normalization.py), which applies NFKC, casefolding, ASCII quotes and dashes, and whitespace collapsing.
 
-Figures from the training profile are in [reports/figures/](reports/figures/). Data issues we found are logged in [anomaly_log.csv](anomaly_log.csv).
+Data issues we found are logged in [anomaly_log.csv](anomaly_log.csv).
+
+### EDA insights
+
+![Histogram of training contract lengths in characters, log scale](reports/figures/training_document_lengths.png)
+
+_Figure 1. Training contract lengths (log scale)._ Most training contracts are between about 10,000 and 150,000 characters, and the longest are over 300,000. That is far beyond what any model can read in one pass, so chunking is required. Because lengths vary by more than 100×, a long contract produces many more chunks than a short one and carries more weight in chunk-level metrics.
+
+![Number of training and validation contracts with at least one annotated span, for each of the 41 CUAD categories](reports/figures/training_validation_category_support.png)
+
+_Figure 2. Contracts with at least one annotated span, per category (train vs. validation)._
+
+- **Support is very uneven.** Metadata categories (Document Name, Parties, Agreement Date) appear in almost every contract, while some categories appear in fewer than 15. We chose core categories that are both relevant to risk and frequent enough to train and evaluate on.
+- **Our core categories still range widely:** Anti-Assignment appears in 235 training contracts, but Change Of Control, Non-Compete and Uncapped Liability each appear in fewer than 80. These rarer categories later turned out to be the hardest to detect.
+- **The split is balanced.** Each category's validation count is roughly a quarter of its training count, so the stratified split kept label ratios similar across the two sets.
+- **Positives are sparse at chunk level.** A clause usually takes up a small part of a contract, so most chunk–category pairs are negative. This is why we report precision, recall and F1 rather than accuracy, and why thresholds are tuned for each category.
 
 ---
 
@@ -112,6 +127,14 @@ Figures from the training profile are in [reports/figures/](reports/figures/). D
 - **Keyword baseline:** 184 hand-written evidence rules ([configs/keyword_rules_v1.json](configs/keyword_rules_v1.json)). A matching anchor adds 2 to a chunk's score, a support term adds 1, and counter-evidence subtracts 1. A per-category threshold is then chosen on validation. The rules were frozen before validation was scored ([configs/keyword_freeze_v1.md](configs/keyword_freeze_v1.md)).
 - **TF-IDF baseline:** one vectorizer fitted on training chunks only, using unigrams and bigrams with sublinear TF. It feeds one `LinearSVC(class_weight="balanced")` per category. We searched a grid of `min_df ∈ {2,5}` × `C ∈ {0.1,1,10}`, and each category's threshold maximizes validation F1.
 - **Transformer:** `answerdotai/ModernBERT-base` fine-tuned with a multi-label BCE loss. Settings: max length 4,096, effective batch size 8, learning rate 3e-5, 3 epochs, seed 42. Two candidates were pre-registered, unweighted (A) and class-weighted (B) loss, and we selected A for its higher micro-F1, higher precision, and lower validation loss. The repo stores its config, tokenizer, and thresholds. The model weights are not stored here.
+
+**Why these three models.** We wanted an explainable floor, a strong cheap statistical baseline, and a model that reads context, all scored on the same frozen split and chunks so the comparison is fair.
+
+| Model           | Why we chose it                                                                                                                        | Pros                                                       | Cons                                                                     |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Keyword rules   | Every prediction points to the exact words that triggered it, which legal reviewers can check. It sets the floor for the other models. | Fast, interpretable, easy to implement, no training needed | Lowest scores; misses clauses phrased in unexpected ways                 |
+| TF-IDF + SVM    | The standard strong baseline for text classification. It learns its own features from the training chunks.                             | Fast, efficient, no manual rules                           | Limited understanding of context; struggles with complex legal language  |
+| ModernBERT-base | Small enough to fine-tune on one GPU, and reads up to 4,096 tokens at once, so a whole 768-token chunk fits easily.                    | Best scores; understands context and varied wording        | Computationally expensive, less interpretable, weights too large for Git |
 
 ---
 
@@ -126,17 +149,33 @@ The validation results above are scored on 24,810 chunk–category pairs, with m
 
 ---
 
+## 💬 **Discussion and Reflection**
+
+**What worked**
+
+- **Freezing decisions before scoring.** We froze the split, the chunking method and the keyword rules, and recorded each by hash, before looking at validation results. This kept the comparison honest: no model was tuned on the data it was scored on, and an independent notebook recomputed the same metrics.
+- **Choosing chunking by measurement.** We compared chunk sizes by how many annotated clauses each one cut in half. 768/512 was the only setting that lost none, so every positive label survived into training and evaluation.
+- **Learned models beat hand-written rules.** TF-IDF improved on the keyword rules without any manual rule writing, and ModernBERT improved again (+0.09 macro-F1 over keywords). Its largest gain was in precision (0.833 vs. 0.717 for keywords), so it raises far fewer false alarms.
+
+**What didn't work, and why**
+
+- **Keyword rules on overlapping categories.** Change Of Control, Non-Compete and Exclusivity use the same words as nearby clauses ("assign", "compete", "exclusive"). Keywords can't tell them apart, and these categories also have the fewest training contracts.
+- **Class weighting didn't help the transformer.** Candidate B, which weighted the rare positive class more heavily, did not beat the unweighted candidate A, so we kept A.
+- **Practical limits of the transformer.** It needed a Colab GPU to train, its weights are too large for Git, and its scores are not calibrated probabilities. This makes it harder to reproduce and explain than the baselines.
+
+---
+
 ## 🚀 **Next Steps**
 
-- Run the authorized official-test evaluation.
 - Build risk scoring with the buyer-side risk labels in [data/risk/](data/risk/). These are research-derived weak labels, not legal judgments, and the High class has very few examples.
-- Combine clause-level risk into a contract-level triage score and connect the pipeline end to end.
+- Combine clause-level risk into a contract-level triage score
+- Expand model to classify more categories
 
 ---
 
 ## 📝 **License**
 
-Not yet chosen. CUAD v1 is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+This project is not released under an open-source license; the code was written for the Break Through Tech AI Studio × Accenture challenge. The CUAD v1 dataset is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ---
 
