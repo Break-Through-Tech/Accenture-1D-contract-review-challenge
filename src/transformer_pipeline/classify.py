@@ -9,6 +9,8 @@ Run from the repo root, e.g.
 Output is long format (one row per chunk x category), like the Gate 3 label files:
   chunk_id, char_start, char_end, category, score, threshold, margin, predicted
 score = sigmoid output (uncalibrated); predicted = score >= the category's frozen validation threshold.
+Also writes <out>_contract_summary.csv: one row per contract x category with the best chunk's score
+(that chunk_id / char range is the evidence location), and prints each contract's predicted categories.
 Never point this at the official test set: AUTH-TEST-001 covers only the two baselines.
 """
 import argparse
@@ -128,6 +130,19 @@ def classify(chunks, tokenizer, model, categories, thresholds, device):
     return pd.DataFrame(rows)
 
 
+def contract_summary(scores):
+    '''Roll chunk scores up to one row per contract x category.
+
+    Chunks overlap, so a clause appears in several of them; the contract's score for a category is its
+    best chunk's score, and that chunk is kept as the evidence location.
+    '''
+    contract = scores["chunk_id"].str.rsplit("__768_512__", n=1).str[0]
+    best = scores.groupby([contract, scores["category"]], sort=False)["score"].idxmax()
+    summary = scores.loc[best.values].reset_index(drop=True)
+    summary.insert(0, "contract", best.index.get_level_values(0))
+    return summary
+
+
 def self_check():
     '''Check the chunker reproduces the committed validation chunks (no weights needed).'''
     contracts = json.loads((ROOT / "data" / "splits" / "validation.json").read_text(encoding="utf-8"))["data"]
@@ -175,7 +190,21 @@ def main():
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     scores.to_csv(out, index=False)
-    print(f"wrote {out} ({scores.predicted.sum()} positive predictions)")
+    print(f"wrote {out} ({scores.predicted.sum()} positive chunk predictions)")
+
+    summary = contract_summary(scores)
+    summary_out = out.with_name(f"{out.stem}_contract_summary.csv")
+    summary.to_csv(summary_out, index=False)
+    print(f"wrote {summary_out}")
+
+    for contract, group in summary.groupby("contract", sort=False):
+        print(f"\n{contract}")
+        positives = group[group.predicted == 1].sort_values("score", ascending=False)
+        if positives.empty:
+            print("  No categories predicted.")
+        for row in positives.itertuples():
+            print(f"  {row.category}: {row.score:.3f} (threshold {row.threshold:.3f}, "
+                  f"best chunk {row.chunk_id.rsplit('_', 1)[-1]}, chars {row.char_start}-{row.char_end})")
 
 
 if __name__ == "__main__":
