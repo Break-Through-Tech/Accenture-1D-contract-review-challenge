@@ -72,7 +72,7 @@ Rules for contributors (the frozen split, no use of the official test set, no ha
 
 [src/transformer_pipeline/classify.py](src/transformer_pipeline/classify.py) runs the frozen ModernBERT candidate A on new text. It splits a contract into the frozen 768/512 chunks, scores each chunk for all 10 categories, and summarizes the results for each contract.
 
-**1. Get the weights.** The weights file (`model.safetensors`, about 600 MB) is not in Git. Download it from the team Google Drive (`MyDrive/Accenture_October_Transformer/`) and place it at:
+**1. Get the weights.** The weights file (`model.safetensors`, about 600 MB) is not in Git. Download it from the team Google Drive (`https://drive.google.com/file/d/1_4kYr_40tnRtt6nhu5yJIik_mOWFovqn/view?usp=sharing`) and place it at:
 
 ```
 configs/Accenture_October_Transformer/selected_transformer_candidate_a/model.safetensors
