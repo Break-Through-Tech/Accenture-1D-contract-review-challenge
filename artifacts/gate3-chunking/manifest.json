@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "artifact": "gate3-chunking",
+  "source_commit": "799cf116cba44c6c87444d3b70f9191720d6fdc5",
+  "file_count": 13,
+  "files": [
+    {
+      "path": "files/data/gate3/train_chunk_labels_768_512.csv",
+      "size_bytes": 19651433,
+      "sha256": "ca51921b7bb05b5b9a943dc1ae5451c5dc5214a20d31e2852d57314b7a9dc593"
+    },
+    {
+      "path": "files/data/gate3/train_chunks_768_512.csv",
+      "size_bytes": 52815587,
+      "sha256": "2f0e9d83f6571b600346c6d0ac6e33377fdb14d99cf9d33fd53f27081270962f"
+    },
+    {
+      "path": "files/data/gate3/validation_chunk_labels_768_512.csv",
+      "size_bytes": 5121005,
+      "sha256": "f74ba8a652f9e278de1ff69da0083d62be71db715b3809c75c7489365e238bd5"
+    },
+    {
+      "path": "files/data/gate3/validation_chunks_768_512.csv",
+      "size_bytes": 13455528,
+      "sha256": "c80623ba09dcd7785f3049e0de2eddba59a9030127fd548d1429614cb5ea50a2"
+    },
+    {
+      "path": "files/data/splits/split_manifest.csv",
+      "size_bytes": 58692,
+      "sha256": "c4418cc50d2c5b501fdbdeb9b55f4fe87edd3fd60c7ab5c31c20ae33ede7b010"
+    },
+    {
+      "path": "files/data/splits/split_verification.json",
+      "size_bytes": 455,
+      "sha256": "be495f419cdd380bf34a5eaa4444a8c00505648a9162b13e2c4dd214a4b02e3d"
+    },
+    {
+      "path": "files/data/splits/train.json",
+      "size_bytes": 30205261,
+      "sha256": "6f2475c571f8e4d34eda4fa66587d1382c29f8b4c19808b515cdb87d14df60cf"
+    },
+    {
+      "path": "files/data/splits/validation.json",
+      "size_bytes": 7695656,
+      "sha256": "f22ce154833825b475fd28fd09a5e17fdadbf0cf7bfacbacf3e7d2d142f4346c"
+    },
+    {
+      "path": "files/notebooks/gate3_chunking.ipynb",
+      "size_bytes": 75145,
+      "sha256": "f8aaffbc036ade257d9519a2b67343ba8f5afa0a49ca1458732551a44656deb3"
+    },
+    {
+      "path": "files/requirements.txt",
+      "size_bytes": 2272,
+      "sha256": "337036373040a6e325df668bf7c8c53783ae86505de0c061372a7dadb9ae4be7"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 10650,
+      "sha256": "1a1933933991dc695fd7767291569f41c1877cbd961b02be52ef5662ac7b5861"
+    },
+    {
+      "path": "source.git.bundle",
+      "size_bytes": 84248008,
+      "sha256": "439a2dc9c5de0207893ef21df5e067e620f69f7b7de3d67db43ad268900b351f"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 794,
+      "sha256": "d5c32b4872808f12e7249ae2127f839632bba5c7799425d7301c703ce90d1080"
+    }
+  ]
+}

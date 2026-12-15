@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "artifact": "gate3-review-bundles",
+  "source_commit": "799cf116cba44c6c87444d3b70f9191720d6fdc5",
+  "file_count": 9,
+  "files": [
+    {
+      "path": "files/data/cuad/gate2_excerpt_review.csv",
+      "size_bytes": 136187,
+      "sha256": "edeaa195dda7916389d3041510ccc1c28e977db8328439be99ee70b090a3628b"
+    },
+    {
+      "path": "files/data/splits/split_manifest.csv",
+      "size_bytes": 58692,
+      "sha256": "c4418cc50d2c5b501fdbdeb9b55f4fe87edd3fd60c7ab5c31c20ae33ede7b010"
+    },
+    {
+      "path": "files/data/splits/split_verification.json",
+      "size_bytes": 455,
+      "sha256": "be495f419cdd380bf34a5eaa4444a8c00505648a9162b13e2c4dd214a4b02e3d"
+    },
+    {
+      "path": "files/data/splits/train.json",
+      "size_bytes": 30205261,
+      "sha256": "6f2475c571f8e4d34eda4fa66587d1382c29f8b4c19808b515cdb87d14df60cf"
+    },
+    {
+      "path": "files/notebooks/review_bundles.ipynb",
+      "size_bytes": 785517,
+      "sha256": "d41f3fd82a36bde2d059740e4b684fe15fad91922fc77bd26fe7fa9321b60bcc"
+    },
+    {
+      "path": "files/requirements.txt",
+      "size_bytes": 2272,
+      "sha256": "337036373040a6e325df668bf7c8c53783ae86505de0c061372a7dadb9ae4be7"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 2734,
+      "sha256": "ca2e66240be67e673db6d9002c8bff0709170064bc7073e7f94d38fedd2862c9"
+    },
+    {
+      "path": "source.git.bundle",
+      "size_bytes": 84248008,
+      "sha256": "439a2dc9c5de0207893ef21df5e067e620f69f7b7de3d67db43ad268900b351f"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 871,
+      "sha256": "2f06b39c4705f4a5592c1c802167b8778150181c660e3998e143597eb8f40e95"
+    }
+  ]
+}
